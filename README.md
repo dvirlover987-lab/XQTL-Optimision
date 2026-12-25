@@ -56,14 +56,13 @@ Launch as a standard user. Do not routinely run as administrator. Windows SmartS
 
 This project can be source-tested in non-Windows environments, but the Windows executable must be built and exercised on Windows. The Linux development environment cannot validate Windows registry behavior, Windows APIs, SmartScreen reputation, or actual in-game performance. Do not treat the EXE as release-verified until the above Windows tests pass on target PCs.
 
-## Build the EXE using GitHub Actions (no Windows PC needed for the build)
+## Build the EXE using GitHub Actions
 
-This repository includes `.github/workflows/build-windows.yml`. To use it:
+To build on a GitHub-hosted Windows runner, the repository must contain a workflow at `.github/workflows/build-windows.yml`. If that file is not present, the Actions instructions below will not work yet.
 
-1. Create a GitHub account and a **private** repository named `XQTL-Optimision`.
-2. Upload the contents of this project to that repository (including the hidden `.github` folder).
-3. Open the repository's **Actions** tab and enable Actions if GitHub asks.
-4. Select **Build XQTL Optimision for Windows**, choose **Run workflow**, and run it on the default branch.
-5. Wait for the workflow to finish. Open the successful run and download the `XQTL-Optimision-Windows-x64` artifact. It contains `XQTL-Optimision.exe`.
+1. Confirm `.github/workflows/build-windows.yml` exists in the repository.
+2. Open the repository's **Actions** tab and enable Actions if GitHub asks.
+3. Select **Build XQTL Optimision for Windows**, choose **Run workflow**, and run it on the default branch.
+4. Wait for the workflow to finish. Open the successful run and download the `XQTL-Optimision-Windows-x64` artifact. It contains `XQTL-Optimision.exe`.
 
-The workflow runs the project's automated tests and syntax check on a GitHub-hosted Windows machine before packaging. A successful build proves that the tests passed and the EXE was produced; it does **not** prove that every Windows setting change works on every PC or that gaming FPS improves. Test the EXE on a Windows 10/11 machine using the verification steps above. The EXE is unsigned, so Windows SmartScreen may warn; only run builds from source you trust. Do not disable SmartScreen or antivirus to run it.
+The workflow should run the project's automated tests and syntax check on a GitHub-hosted Windows machine before packaging. A successful build proves that the tests passed and the EXE was produced; it does **not** prove that every Windows setting change works on every PC or that gaming FPS improves. Test the EXE on a Windows 10/11 machine using the verification steps above. The EXE is unsigned, so Windows SmartScreen may warn; only run builds from source you trust. Do not disable SmartScreen or antivirus to run it.
